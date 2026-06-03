@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>朔雁集 · 刍荛子</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700;900&family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&display=swap');
+
+  :root {
+    --paper: #f5f0e8;
+    --ink: #2c2416;
+    --ink-light: #5c4f3a;
+    --accent: #b5343a;
+    --accent-light: #d4695a;
+    --gold: #8b7340;
+    --gold-light: #c4a455;
+    --divider: #d4c8b0;
+    --card-bg: #faf7f2;
+    --shadow: rgba(44,36,22,0.08);
+    --vol-1: #8b4513;
+    --vol-2: #6b8e23;
+    --vol-3: #4682b4;
+    --vol-4: #9370db;
+    --vol-5: #20b2aa;
+    --vol-6: #cd853f;
+    --vol-7: #c71585;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #e8e0d0;
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(180,150,100,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(180,150,100,0.06) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 Q32 15 30 25 Q28 15 30 5z' fill='%23d4c8b0' opacity='0.15'/%3E%3C/svg%3E");
+    font-family: 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', 'STSong', serif;
+    color: var(--ink);
+    line-height: 2;
+    min-height: 100vh;
+  }
+
+  /* ---- COVER ---- */
+  #cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem;
+  }
+  #cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(180,50,50,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 70%, rgba(140,110,60,0.05) 0%, transparent 50%);
+  }
+
+  .cover-border {
+    position: absolute;
+    inset: 2rem;
+    border: 1px solid var(--divider);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .cover-border::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(180,150,120,0.3);
+  }
+
+  .cover-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .cover-pre-title {
+    font-size: 1.1rem;
+    letter-spacing: 0.6em;
+    color: var(--ink-light);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .cover-title {
+    font-family: 'Ma Shan Zheng', 'Noto Serif SC', cursive;
+    font-size: clamp(4rem, 10vw, 8rem);
+    color: var(--ink);
+    letter-spacing: 0.25em;
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+    text-shadow: 2px 2px 0 rgba(180,150,100,0.15);
+  }
+
+  .cover-subtitle {
+    font-size: 1rem;
+    color: var(--ink-light);
+    letter-spacing: 0.3em;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .cover-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 2rem 0;
+    color: var(--accent-light);
+    font-size: 0.9rem;
+  }
+  .cover-divider::before, .cover-divider::after {
+    content: '';
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--divider), transparent);
+  }
+
+  .cover-motto {
+    font-size: 1.4rem;
+    letter-spacing: 0.5em;
+    color: var(--accent);
+    margin: 1rem 0;
+    font-weight: 600;
+  }
+
+  .cover-author {
+    margin-top: 3rem;
+    font-size: 1.3rem;
+    letter-spacing: 0.4em;
+    color: var(--ink);
+  }
+  .cover-total {
+    font-size: 0.9rem;
+    color: var(--ink-light);
+    margin-top: 0.5rem;
+    letter-spacing: 0.2em;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    z-index: 1;
+    animation: float 2s ease-in-out infinite;
+    color: var(--ink-light);
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); opacity: 0.5; }
+    50% { transform: translateY(-10px); opacity: 1; }
+  }
+
+  /* ---- CONTAINER ---- */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 2rem 6rem;
+  }
+
+  /* ---- PREFACE / AFTERWORD ---- */
+  .preface, .afterword {
+    background: var(--card-bg);
+    border: 1px solid var(--divider);
+    padding: 3rem 3.5rem;
+    margin: 3rem 0;
+    position: relative;
+    box-shadow: 0 4px 24px var(--shadow);
+    font-size: 0.95rem;
+    text-align: justify;
+  }
+  .preface h2, .afterword h2 {
+    text-align: center;
+    font-size: 1.6rem;
+    letter-spacing: 0.8em;
+    margin-bottom: 2rem;
+    color: var(--accent);
+    font-weight: 400;
+    border-bottom: 1px solid var(--divider);
+    padding-bottom: 1rem;
+  }
+  .preface p, .afterword p {
+    text-indent: 2em;
+    margin-bottom: 1em;
+  }
+  .signature {
+    text-align: right;
+    margin-top: 2rem;
+    color: var(--ink-light);
+    font-style: italic;
+  }
+
+  /* ---- VOLUME HEADER ---- */
+  .volume-header {
+    text-align: center;
+    margin: 5rem 0 2rem;
+    position: relative;
+  }
+  .volume-header:first-of-type { margin-top: 2rem; }
+
+  .volume-number {
+    font-size: 0.85rem;
+    letter-spacing: 0.5em;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+  .volume-title {
+    font-size: 1.8rem;
+    letter-spacing: 0.35em;
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .volume-subtitle {
+    font-size: 0.8rem;
+    color: var(--ink-light);
+    letter-spacing: 0.3em;
+    margin-top: 0.3rem;
+  }
+  .volume-stars {
+    margin: 0.5rem 0;
+    color: var(--gold-light);
+    font-size: 0.8rem;
+    letter-spacing: 0.5em;
+  }
+
+  /* ---- POEM CARD ---- */
+  .poem-card {
+    background: var(--card-bg);
+    border: 1px solid var(--divider);
+    border-radius: 2px;
+    margin: 2rem 0;
+    padding: 2.5rem 3rem;
+    position: relative;
+    box-shadow: 0 2px 16px var(--shadow);
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .poem-card:hover {
+    box-shadow: 0 6px 32px rgba(44,36,22,0.14);
+    transform: translateY(-2px);
+  }
+
+  .poem-number {
+    position: absolute;
+    top: -12px;
+    left: 2rem;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.7rem;
+    padding: 2px 14px;
+    border-radius: 10px;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+  }
+
+  .poem-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    color: var(--accent-light);
+    border: 1px solid var(--accent-light);
+    padding: 1px 10px;
+    border-radius: 8px;
+    margin-left: 0.5rem;
+    letter-spacing: 0.15em;
+    vertical-align: middle;
+  }
+
+  .poem-title-line {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+  .poem-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.2em;
+  }
+  .poem-date {
+    font-size: 0.75rem;
+    color: var(--ink-light);
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .poem-mood {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    letter-spacing: 0.15em;
+    font-style: italic;
+  }
+
+  .poem-preface {
+    font-size: 0.82rem;
+    color: var(--ink-light);
+    margin-bottom: 1.2rem;
+    padding: 0.5rem 1rem;
+    border-left: 3px solid var(--divider);
+    font-style: italic;
+    line-height: 1.8;
+  }
+
+  .poem-body {
+    font-size: 1.05rem;
+    line-height: 2.4;
+    color: var(--ink);
+    text-align: center;
+    margin: 1.5rem 0;
+  }
+  .poem-body.couplet {
+    font-size: 1rem;
+    font-style: italic;
+  }
+
+  .poem-divider {
+    text-align: center;
+    color: var(--divider);
+    margin: 1rem 0;
+    letter-spacing: 0.5em;
+  }
+
+  /* ---- TOC ---- */
+  #toc {
+    background: var(--card-bg);
+    border: 1px solid var(--divider);
+    padding: 2rem 2.5rem;
+    margin: 2rem 0;
+    box-shadow: 0 2px 16px var(--shadow);
+  }
+  #toc h3 {
+    text-align: center;
+    letter-spacing: 0.4em;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.4rem 1.5rem;
+  }
+  .toc-grid a {
+    color: var(--ink-light);
+    text-decoration: none;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0;
+    transition: color 0.2s;
+  }
+  .toc-grid a:hover { color: var(--accent); }
+  .toc-num {
+    color: var(--accent-light);
+    font-size: 0.65rem;
+    min-width: 2.2em;
+    font-weight: 600;
+  }
+  .toc-vol-header {
+    grid-column: 1 / -1;
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 0.85rem;
+    padding-top: 0.6rem;
+    margin-top: 0.3rem;
+    border-top: 1px dotted var(--divider);
+    letter-spacing: 0.25em;
+  }
+
+  /* ---- FOOTER ---- */
+  .site-footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--ink-light);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    border-top: 1px solid var(--divider);
+    margin-top: 4rem;
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 768px) {
+    .container { padding: 1.5rem 1rem 4rem; }
+    .poem-card { padding: 2rem 1.5rem; }
+    .preface, .afterword { padding: 2rem 1.5rem; font-size: 0.9rem; }
+    .cover-title { font-size: 3.5rem; }
+    .cover-motto { font-size: 1rem; letter-spacing: 0.2em; }
+    .toc-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+    .cover-border { inset: 1rem; }
+  }
+
+  @media (max-width: 480px) {
+    .cover-title { font-size: 2.5rem; }
+    .poem-body { font-size: 0.95rem; }
+  }
+
+  /* ---- PRINT ---- */
+  @media print {
+    body { background: #fff; }
+    .poem-card, .preface, .afterword { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ COVER ═══════════════════ -->
+<section id="cover">
+  <div class="cover-border"></div>
+  <div class="cover-content">
+    <div class="cover-pre-title">刍 荛 子 · 十 二 年 诗 词 全 录</div>
+    <h1 class="cover-title">朔 雁 集</h1>
+    <div class="cover-subtitle">2014 — 2026</div>
+
+    <div class="cover-divider">✨ 🌅 🍃 ═══════════════ 🍃 🌅 ✨</div>
+
+    <div class="cover-motto">
+      🕊️ &nbsp; 山 河 同 赴 &nbsp; · &nbsp; 朝 夕 相 依 &nbsp; 🕊️
+    </div>
+
+    <div class="cover-divider">✨ 🌸 ⛵ ═══════════════ ⛵ 🌸 ✨</div>
+
+    <div class="cover-author">作者：刍荛子</div>
+    <div class="cover-total">总篇目：一百首</div>
+  </div>
+  <a href="#toc" class="scroll-indicator">▼ 展 卷 ▼</a>
+</section>
+
+<!-- ═══════════════════ CONTAINER ═══════════════════ -->
+<div class="container">
+
+  <!-- ============ 自序 ============ -->
+  <section class="preface" id="preface">
+    <h2>自 序</h2>
+    <p>岁月不居，时节如流，挥袂之间，笔墨已相伴十二载。自弱冠之年随心遣怀，至后研习格律、踏遍山河而题咏，每有一诗，皆为彼时心境与眼前寰宇之交融。本无意刻意堆叠，然春花秋月、落笔不辍，回首灯火阑珊处，竟已得百篇。</p>
+    <p>重展旧卷，恍惚如寄。彼时之雪、当日之月，乃至行旅之离别、执手之相逢，皆凝炼于字里行间。不求雕琢工巧，唯愿以至诚之文字，留驻似水流年，寄予皓首岁月。</p>
+  </section>
+
+  <!-- ============ 目录 ============ -->
+  <nav id="toc">
+    <h3>📜 目 录</h3>
+    <div class="toc-grid">
+      <div class="toc-vol-header">卷一 · 年少随笔（高中篇）</div>
+      <a href="#p001"><span class="toc-num">001</span> 明雪桃李园</a>
+
+      <div class="toc-vol-header">卷二 · 随性咏怀（2014—2015）</div>
+      <a href="#p002"><span class="toc-num">002</span> 伴落叶想</a>
+      <a href="#p003"><span class="toc-num">003</span> 青</a>
+      <a href="#p004"><span class="toc-num">004</span> 枫叶逢秋</a>
+      <a href="#p005"><span class="toc-num">005</span> 南京祭</a>
+      <a href="#p006"><span class="toc-num">006</span> 醉入尘</a>
+      <a href="#p007"><span class="toc-num">007</span> 流落</a>
+      <a href="#p008"><span class="toc-num">008</span> 泯忧楼</a>
+      <a href="#p009"><span class="toc-num">009</span> 花雨</a>
+      <a href="#p010"><span class="toc-num">010</span> 春慌</a>
+      <a href="#p011"><span class="toc-num">011</span> 人生</a>
+      <a href="#p012"><span class="toc-num">012</span> 吾为君做晨</a>
+      <a href="#p013"><span class="toc-num">013</span> 安解结</a>
+      <a href="#p014"><span class="toc-num">014</span> 梦吾潇潇</a>
+
+      <div class="toc-vol-header">卷三 · 研习格律（2017）</div>
+      <a href="#p015"><span class="toc-num">015</span> 浙留作</a>
+      <a href="#p016"><span class="toc-num">016</span> 菩萨蛮·更名词</a>
+      <a href="#p017"><span class="toc-num">017</span> 渔歌子·把家定了</a>
+      <a href="#p018"><span class="toc-num">018</span> 浪淘沙·望难终</a>
+      <a href="#p019"><span class="toc-num">019</span> 清明雨苦</a>
+      <a href="#p020"><span class="toc-num">020</span> 减字木兰花</a>
+      <a href="#p021"><span class="toc-num">021</span> 浣溪沙·惬意单身狗</a>
+      <a href="#p022"><span class="toc-num">022</span> 长相思</a>
+      <a href="#p023"><span class="toc-num">023</span> 十六字令·其一</a>
+      <a href="#p024"><span class="toc-num">024</span> 十六字令·其二</a>
+      <a href="#p025"><span class="toc-num">025</span> 虞美人</a>
+      <a href="#p026"><span class="toc-num">026</span> 醉花阴·没空调</a>
+      <a href="#p027"><span class="toc-num">027</span> 渔歌子</a>
+      <a href="#p028"><span class="toc-num">028</span> 调笑令·夜半工作有感</a>
+      <a href="#p029"><span class="toc-num">029</span> 醉花阴</a>
+      <a href="#p030"><span class="toc-num">030</span> 冷风至·冻成傻狗</a>
+      <a href="#p031"><span class="toc-num">031</span> 桂殿秋·游镇江焦山寺</a>
+
+      <div class="toc-vol-header">卷四 · 别样精彩（2018）</div>
+      <a href="#p032"><span class="toc-num">032</span> 卜算子·雪</a>
+      <a href="#p033"><span class="toc-num">033</span> 雪字</a>
+      <a href="#p034"><span class="toc-num">034</span> 雪毯</a>
+      <a href="#p035"><span class="toc-num">035</span> 雪孤</a>
+      <a href="#p036"><span class="toc-num">036</span> 离人</a>
+      <a href="#p037"><span class="toc-num">037</span> 千花锁</a>
+      <a href="#p038"><span class="toc-num">038</span> 寄白居易与陈湘灵·其一</a>
+      <a href="#p039"><span class="toc-num">039</span> 寄白居易与陈湘灵·其二</a>
+      <a href="#p040"><span class="toc-num">040</span> 寄白居易与陈湘灵·其三</a>
+      <a href="#p041"><span class="toc-num">041</span> 春去也</a>
+      <a href="#p042"><span class="toc-num">042</span> 别了岁月·赠宋佳民</a>
+      <a href="#p043"><span class="toc-num">043</span> 女子心心青</a>
+      <a href="#p044"><span class="toc-num">044</span> 游平潭·赠结伴行友</a>
+      <a href="#p045"><span class="toc-num">045</span> 心青言寺</a>
+      <a href="#p046"><span class="toc-num">046</span> 听笔声</a>
+      <a href="#p047"><span class="toc-num">047</span> 天上月不下人间</a>
+      <a href="#p048"><span class="toc-num">048</span> 夜柳</a>
+      <a href="#p049"><span class="toc-num">049</span> 念假来</a>
+      <a href="#p050"><span class="toc-num">050</span> 西江月·回乡途</a>
+      <a href="#p051"><span class="toc-num">051</span> 雾</a>
+      <a href="#p052"><span class="toc-num">052</span> 立冬初雨</a>
+      <a href="#p053"><span class="toc-num">053</span> 长相思·2018最后一诗</a>
+
+      <div class="toc-vol-header">卷五 · 四时行吟（2019）</div>
+      <a href="#p054"><span class="toc-num">054</span> 早静</a>
+      <a href="#p055"><span class="toc-num">055</span> 四更</a>
+      <a href="#p056"><span class="toc-num">056</span> 冬游西湖</a>
+      <a href="#p057"><span class="toc-num">057</span> 无题</a>
+      <a href="#p058"><span class="toc-num">058</span> 结伴游杭州感春</a>
+      <a href="#p059"><span class="toc-num">059</span> 一路丽水行</a>
+      <a href="#p060"><span class="toc-num">060</span> 鹊桥仙·赠与天下有情人</a>
+      <a href="#p061"><span class="toc-num">061</span> 虞美人·三清月</a>
+      <a href="#p062"><span class="toc-num">062</span> 无以赋诗题</a>
+      <a href="#p063"><span class="toc-num">063</span> 无题</a>
+
+      <div class="toc-vol-header">卷六 · 岁月寄怀（2020—2022）</div>
+      <a href="#p064"><span class="toc-num">064</span> 无题</a>
+      <a href="#p065"><span class="toc-num">065</span> 喜春来·深宵</a>
+      <a href="#p066"><span class="toc-num">066</span> 雨夜偶笔</a>
+      <a href="#p067"><span class="toc-num">067</span> 秋</a>
+      <a href="#p068"><span class="toc-num">068</span> 西江月·掬水月在手</a>
+      <a href="#p069"><span class="toc-num">069</span> 开端·暮楼西</a>
+      <a href="#p070"><span class="toc-num">070</span> 暮冬</a>
+      <a href="#p071"><span class="toc-num">071</span> 青云</a>
+      <a href="#p072"><span class="toc-num">072</span> 无题</a>
+      <a href="#p073"><span class="toc-num">073</span> 秋凉</a>
+      <a href="#p074"><span class="toc-num">074</span> 关于我去杭州却赶上下雪</a>
+      <a href="#p075"><span class="toc-num">075</span> 无题</a>
+      <a href="#p076"><span class="toc-num">076</span> 定风波·赠新人</a>
+      <a href="#p077"><span class="toc-num">077</span> 夏夜</a>
+      <a href="#p078"><span class="toc-num">078</span> 无题</a>
+
+      <div class="toc-vol-header">卷七 · 行旅题咏与心曲（2023—2026）</div>
+      <a href="#p079"><span class="toc-num">079</span> 黄鹤楼</a>
+      <a href="#p080"><span class="toc-num">080</span> 夕阳随笔</a>
+      <a href="#p081"><span class="toc-num">081</span> 雨</a>
+      <a href="#p082"><span class="toc-num">082</span> 瀑布</a>
+      <a href="#p083"><span class="toc-num">083</span> 入冬</a>
+      <a href="#p084"><span class="toc-num">084</span> 乍寒</a>
+      <a href="#p085"><span class="toc-num">085</span> 年</a>
+      <a href="#p086"><span class="toc-num">086</span> 厦门</a>
+      <a href="#p087"><span class="toc-num">087</span> 庐山</a>
+      <a href="#p088"><span class="toc-num">088</span> 秋韵</a>
+      <a href="#p089"><span class="toc-num">089</span> 霜江景韵</a>
+      <a href="#p090"><span class="toc-num">090</span> 霜雪一年</a>
+      <a href="#p091"><span class="toc-num">091</span> 初</a>
+      <a href="#p092"><span class="toc-num">092</span> 夜读诗鬼李贺提笔</a>
+      <a href="#p093"><span class="toc-num">093</span> 山有不测风云</a>
+      <a href="#p094"><span class="toc-num">094</span> 天柱山</a>
+      <a href="#p095"><span class="toc-num">095</span> 齐云山</a>
+      <a href="#p096"><span class="toc-num">096</span> 嵩山</a>
+      <a href="#p097"><span class="toc-num">097</span> 相逢</a>
+      <a href="#p098"><span class="toc-num">098</span> 无题</a>
+      <a href="#p099"><span class="toc-num">099</span> 一</a>
+      <a href="#p100"><span class="toc-num">100</span> 相见欢·二</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════ 卷一 ═══════════════════════════ -->
+  <div class="volume-header">
+    <div class="volume-number">卷 一</div>
+    <div class="volume-title">年少随笔</div>
+    <div class="volume-subtitle">高 中 篇</div>
+    <div class="volume-stars">✨ ✨ 🌟 🌟 ✨ ✨</div>
+  </div>
+
+  <!-- 001 -->
+  <article class="poem-card" id="p001">
+    <span class="poem-number">No.001</span>
+    <div class="poem-title-line">
+      <span class="poem-title">❖ 明雪桃李园</span>
+    </div>
+    <div class="poem-mood">🌸✨ ─── 庭 园 覆 雪 · 旭 日 破 晓 ─── ✨🌅</div>
+    <div class="poem-preface">
+      书声朗朗，坐于室内，闲若之余，独望外，见桃李园。暮色未消，皎月未沉，其境甚幽。朝济恶寒，穷风陪雪，死寂若噬。环故桃李园，视其内外，安若无息，静若鬼亡。观远外，窈然深邃，怜然消哑。雪如白沙，月空孤轮，雪月美景，苦诉难现。瞬暗突明，艳光点雪。忽复东望，东方既白。旭日乍暖，忤视皆莫，辉金戮黑，却夜逃天，园皆尽显，尽列霞下。旭下之园，内道三折，连树九曲。霜初打枝，雪初化银。风飞携雪，似烟漫散，飘若游云。霜挂雪覆，林皆白袂。突见对木，便物视之，见其，双枝缦绕，错落有致，惜无情鸟，如有，必为风鸟雪恋。飞神若飘游，独行踏卷雪。心回室内，喃喃呓语：月挂穹天黯雪深，旭升东山破晓晨。
+    </div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+
+  <!-- ═══════════════════════════ 卷二 ═══════════════════════════ -->
+  <div class="volume-header">
+    <div class="volume-number">卷 二</div>
+    <div class="volume-title">随性咏怀</div>
+    <div class="volume-subtitle">未 拘 格 律 篇 · 2014 — 2015</div>
+    <div class="volume-stars">✨ ✨ 🌟 🌟 ✨ ✨</div>
+  </div>
+
+  <!-- 002 -->
+  <article class="poem-card" id="p002">
+    <span class="poem-number">No.002</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 伴落叶想</span></div>
+    <div class="poem-mood">🍂🌻 ─── 空 枝 鸣 蝉 · 长 亭 送 友 ─── 🌻🍁</div>
+    <div class="poem-body">睡夏度日忘叶老，寻树空枝明秋到。<br>黄叶聚多人分少，长亭送友哭含笑。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 003 -->
+  <article class="poem-card" id="p003">
+    <span class="poem-number">No.003</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 青</span></div>
+    <div class="poem-mood">🌤️🌸 ─── 东 风 花 落 · 圆 缺 茫 茫 ─── 🌸🌙</div>
+    <div class="poem-body">夕阳无力东风落，暮春难拾败花魄。<br>晴阴转转谁之错，圆缺茫茫寒怜漠。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 004 -->
+  <article class="poem-card" id="p004">
+    <span class="poem-number">No.004</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 枫叶逢秋</span><span class="poem-date">2014.11.15</span></div>
+    <div class="poem-mood">🍁🔥 ─── 北 秋 寒 霜 · 江 岸 枫 红 ─── 🔥🍁</div>
+    <div class="poem-body">白露惜春，寒霜恋秋。桃丹花瓣落，尽殇景；一啸几处悲，内外惺。<br>北秋早过，已留几处雪；江岸才秋，才现枫叶红。晨初乍寒，萧风吹骨，抹掉些许绿；木又近枯，叶不粘枝，地添几眼红。觅叶体凉，寻得其心肠。愤难狂，居此也无香。<br>红日献亮，叶阳双红，晨起终夕落；微风卷叶，绕根转飘，何升又何降？</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 005 -->
+  <article class="poem-card" id="p005">
+    <span class="poem-number">No.005</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 南京祭</span></div>
+    <div class="poem-mood">🔔🏮 ─── 十 点 城 鸣 · 关 北 怀 古 ─── 🏮🔔</div>
+    <div class="poem-body">秋透骨寒，吾甚萧凉。<br>天蓝如醉，地寰如狱。啸杀之风，吹城寒。十点城鸣，音之重沉，人与泪。<br>三七年秋，城破人殇。戮颈穿心，削肉露骨。哀嚎横尸，血染城羽。天赤地红，亡天绝命。恨力如羽。魂亡牵。新人抹泪，旧人冤。<br>虽来关北，仍懂城愁；虽过久远，仍似昨耻。吾今处城，心感怀，写此祭灵。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 006 -->
+  <article class="poem-card" id="p006">
+    <span class="poem-number">No.006</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 醉入尘</span><span class="poem-date">2015.3.16</span></div>
+    <div class="poem-mood">🌸🌊 ─── 春 风 吻 唇 · 浪 卷 九 江 ─── 🌊🌸</div>
+    <div class="poem-body">吹叶嚼蕊春吻唇，心空随去九江沦。<br>朝晖夕霞白驹瞬，望眼观花难留痕。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 007 -->
+  <article class="poem-card" id="p007">
+    <span class="poem-number">No.007</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 流落</span><span class="poem-date">2015.3.11</span></div>
+    <div class="poem-mood">⛵✨ ─── 纤 细 雨 打 · 兰 灯 香 船 ─── ✨🏮</div>
+    <div class="poem-body couplet">"花不葬地花何蒂，心不囚情心难晴。"</div>
+    <div class="poem-body">赤心眸，人常露情。鸯蓝梦，漫时常醉。花月无伴，独行无影陪。楼阁高寒，单屹魅静空。兰灯香船，纤纤细雨，篮竹文墨，同谁赏。枫红累落，木又近枯，花衣葬根，与谁言。梦晚花香，痴心是非终伤，盼之，神往，回望，明慌。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 008 -->
+  <article class="poem-card" id="p008">
+    <span class="poem-number">No.008</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 泯忧楼</span></div>
+    <div class="poem-mood">🏰🍷 ─── 黄 梁 夜 梦 · 独 盖 泯 忧 ─── 🍷🏰</div>
+    <div class="poem-body">黄梁昨夜梦，琴画双眩休。<br>喉哑难来往，茫念亦无头。<br>还世一朝酒，裟晴泪字稠。<br>岂留沧冗砖，盖吾泯忧楼。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 009 -->
+  <article class="poem-card" id="p009">
+    <span class="poem-number">No.009</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 花雨</span><span class="poem-date">2014.04.02</span></div>
+    <div class="poem-mood">🌧️🌸 ─── 青 雨 垂 柳 · 落 花 残 路 ─── 🌸🌧️</div>
+    <div class="poem-body">青雨垂下柳低头，粉花难解落地愁。<br>雨愿洗落花尘处，怎想摘花铺残路。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 010 -->
+  <article class="poem-card" id="p010">
+    <span class="poem-number">No.010</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 春慌</span><span class="poem-date">2014.04.02</span></div>
+    <div class="poem-mood">🪟🌿 ─── 雨 啄 嫩 柳 · 窗 居 人 右 ─── 🌿🌦️</div>
+    <div class="poem-body">嫩柳低眸被雨啄，恨经流年鸯兰祸。<br>窗居身右窗自左，难观春雨朦胧遮。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 011 -->
+  <article class="poem-card" id="p011">
+    <span class="poem-number">No.011</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 人生</span><span class="poem-date">2015.03.27</span></div>
+    <div class="poem-mood">🌙🍷 ─── 苦 月 醉 酒 · 宿 归 大 海 ─── 🍷🌊</div>
+    <div class="poem-body">苦月醉酒悯心书，叶落拜柳枯草木。<br>残雁惊弓没命喉，兄情不过殇七步。<br>敢问人世成何处？落花才铺新花路。<br>长江奔流何时乐？东去入海轮回宿。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 012 -->
+  <article class="poem-card" id="p012">
+    <span class="poem-number">No.012</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 吾为君做晨</span><span class="poem-date">2015.7</span></div>
+    <div class="poem-mood">🔮🌌 ─── 手 牵 紫 云 · 妖 艳 海 昆 ─── 🌌🌅</div>
+    <div class="poem-body">娆手牵紫云，蔽下红日晨。<br>朝霞皆美魂，妖艳渡海昆。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 013 -->
+  <article class="poem-card" id="p013">
+    <span class="poem-number">No.013</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 安解结</span></div>
+    <div class="poem-mood">🍂🏡 ─── 婀 娜 秋 色 · 梦 幽 湖 边 ─── 🏡🍁</div>
+    <div class="poem-body">折魂不过忧，婀娜不过秋。<br>邀谁清晨赴庭筵，赏昨夜梦幽。<br>不知近来湖边色，可懂刹那风韵留。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 014 -->
+  <article class="poem-card" id="p014">
+    <span class="poem-number">No.014</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 梦吾潇潇</span></div>
+    <div class="poem-mood">👘🌸 ─── 低 眉 弄 玉 · 戏 花 随 裙 ─── 🌸👘</div>
+    <div class="poem-body">愿来世，化作绯红于颊低眉弄玉的女子，摘花风中戏，纤手留住晨。淹泪苦殇泣，与柳舞于裙。不与客留情，恐之伤君心。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+
+  <!-- ═══════════════════════════ 卷三 ═══════════════════════════ -->
+  <div class="volume-header">
+    <div class="volume-number">卷 三</div>
+    <div class="volume-title">研习格律</div>
+    <div class="volume-subtitle">2 0 1 7 年</div>
+    <div class="volume-stars">✨ ✨ 🌟 🌟 ✨ ✨</div>
+  </div>
+
+  <!-- 015 -->
+  <article class="poem-card" id="p015">
+    <span class="poem-number">No.015</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 浙留作</span><span class="poem-date">2017.1.18</span></div>
+    <div class="poem-mood">🐎🍶 ─── 关 东 乌 马 · 钱 塘 洗 杯 ─── 🍶🐎</div>
+    <div class="poem-body">幅员万路回，月下酒诗颓。<br>乌有关东马，钱塘洗渡杯。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 016 -->
+  <article class="poem-card" id="p016">
+    <span class="poem-number">No.016</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 菩萨蛮·更名词</span><span class="poem-date">2017.2.10</span><span class="poem-badge">农历正月十四</span></div>
+    <div class="poem-mood">🛶🌙 ─── 寂 寥 春 忧 · 偏 乘 孤 舟 ─── 🌙 🛶</div>
+    <div class="poem-body">寂寥弄软春忧敛，三斛冗远三斛浅。<br>笑问月何谋，偏乘那片舟。<br>未脱忧止盅，又委一鳏处。<br>不必待明嫦，明嫦是断肠。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 017 -->
+  <article class="poem-card" id="p017">
+    <span class="poem-number">No.017</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 渔歌子·把家定了</span><span class="poem-date">2017.3.10</span></div>
+    <div class="poem-mood">🌾🍶 ─── 春 风 九 棹 · 独 饮 雪 酒 ─── 🍶🌾</div>
+    <div class="poem-body">又是一年好风光，春风留给九棹香。<br>江南有，北关郎，雪酒是凉吾不尝。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 018 -->
+  <article class="poem-card" id="p018">
+    <span class="poem-number">No.018</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 浪淘沙·望难终</span><span class="poem-date">2017.3.18</span></div>
+    <div class="poem-mood">☁️🍷 ─── 云 挂 苍 穹 · 樽 重 千 层 ─── 🍷🌤️</div>
+    <div class="poem-body">云雾挂苍穹，好似愁容，雨风不至不朦胧。<br>何故空樽千万重？由与天同。<br>远望望难终，无限忡忡，问询天地尽皆聋。<br>良久云隙春一缕，紧皱眉松。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 019 -->
+  <article class="poem-card" id="p019">
+    <span class="poem-number">No.019</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 清明雨苦</span><span class="poem-date">2017.4.5</span></div>
+    <div class="poem-mood">🌧️🪟 ─── 千 点 聚 花 · 独 停 雨 窗 ─── 🪟🌧️</div>
+    <div class="poem-body">千点聚花江，独停捻雨窗。<br>清明焉苦怅？青日可拆双。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 020 -->
+  <article class="poem-card" id="p020">
+    <span class="poem-number">No.020</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 减字木兰花</span><span class="poem-date">2017.4.12</span></div>
+    <div class="poem-mood">🌙🍶 ─── 万 雨 齐 淋 · 粉 黛 相 遇 ─── 🍶🌙</div>
+    <div class="poem-body">雨为情酊，万雨齐淋何一声？<br>月亦美坟，无奈混昏云又薰。<br>一眉粉黛，相遇檀郎颜已败。<br>两盏苦哎！春意偏留愁醉怀。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 021 -->
+  <article class="poem-card" id="p021">
+    <span class="poem-number">No.021</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 浣溪沙·惬意单身狗</span><span class="poem-date">2017.4.24</span></div>
+    <div class="poem-mood">🪷🏡 ─── 新 雨 点 荷 · 檐 下 独 闲 ─── 🏡🪷</div>
+    <div class="poem-body">细雨霏霏淅沥喧，点揉菡萏点翩翩，门前小水挤涓涓。<br>童稚踏之新雨泛，情人相吻粉红颜，回观檐下吾闲闲。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 022 -->
+  <article class="poem-card" id="p022">
+    <span class="poem-number">No.022</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 长相思</span><span class="poem-date">2017.4.29</span></div>
+    <div class="poem-mood">📝🍂 ─── 夜 落 叶 影 · 手 搓 相 思 ─── 🍂📝</div>
+    <div class="poem-body">夜娑娑，叶娑娑。滴点忧忧画水波，相思手里搓。<br>笑为何？又为何？泪化秋心融酒和，醉人斟醉歌。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 023 -->
+  <article class="poem-card" id="p023">
+    <span class="poem-number">No.023</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 十六字令·其一</span><span class="poem-date">2017.5.26</span></div>
+    <div class="poem-mood">🌬️🤫 ─── 风 柔 夜 深 · 轻 抽 一 噎 ─── 🤫🌬️</div>
+    <div class="poem-body">学。十六年来多少喋。风柔夜，却化一抽噎。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 024 -->
+  <article class="poem-card" id="p024">
+    <span class="poem-number">No.024</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 十六字令·其二</span><span class="poem-date">2017.6.12</span></div>
+    <div class="poem-mood">🚶🌌 ─── 熏 风 醉 人 · 闲 语 独 踱 ─── 🌌🚶</div>
+    <div class="poem-body">学。一醉熏风柔与弱。归行路，闲语伴闲踱。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 025 -->
+  <article class="poem-card" id="p025">
+    <span class="poem-number">No.025</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 虞美人</span><span class="poem-date">2017.6.20</span></div>
+    <div class="poem-mood">🪁🌙 ─── 旧 楼 风 喃 · 飘 飞 杨 絮 ─── 🌙🪁</div>
+    <div class="poem-body">水流人绪牵思水，滋味平甘蕊。<br>欢歌笑语想当年，独倚旧楼听醉小风喃。<br>欲留柳散杨飞絮，无奈风吹去。<br>豁然开悟解心扉，恰似满而则溢月圆亏。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 026 -->
+  <article class="poem-card" id="p026">
+    <span class="poem-number">No.026</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 醉花阴·没空调</span><span class="poem-date">2017.7.11</span></div>
+    <div class="poem-mood">☀️🌿 ─── 三 伏 炎 苦 · 桑 荫 蝉 鸣 ─── 🌿🐸</div>
+    <div class="poem-body">最是三伏当晌午，楚楚灼炎苦。<br>沁水与桑荫，蛙夜蝉明，两两相而吐。<br>万吨热浪猖獗舞，火上人间釜。<br>北去借凉风，烈日当头，屋外无一步。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 027 -->
+  <article class="poem-card" id="p027">
+    <span class="poem-number">No.027</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 渔歌子</span><span class="poem-date">2017.8.2</span></div>
+    <div class="poem-mood">🌆🌅 ─── 懵 懂 初 至 · 满 面 风 尘 ─── 🌅🌆</div>
+    <div class="poem-body">一路杭州懵懂魂，新霖偷吻乍来人。<br>香酒苦，满风尘，扶桑扭转对黎晨。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 028 -->
+  <article class="poem-card" id="p028">
+    <span class="poem-number">No.028</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 调笑令·夜半工作有感</span><span class="poem-date">2017.8.29</span></div>
+    <div class="poem-mood">🌙🌌 ─── 月 上 中 天 · 汗 尽 汤 溪 ─── 🌌🌙</div>
+    <div class="poem-body">静谧，静谧，月上中天止憩。<br>拾戎汗尽汤溪，轻风不愿去离。<br>离去，离去，归影穹空悬玉。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 029 -->
+  <article class="poem-card" id="p029">
+    <span class="poem-number">No.029</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 醉花阴</span><span class="poem-date">2017.10.4</span><span class="poem-badge">中秋节</span></div>
+    <div class="poem-mood">🌉🌊 ─── 高 风 阅 桥 · 灯 火 心 灭 ─── 🌊桥</div>
+    <div class="poem-body">满袖高风桥上阅，阅至寒江阕。<br>灯火映江心，满眼斑斓，却早心中灭。<br>婺江怎把歌一泻？水浪声声虐！<br>圆月伴中秋，非乃它别，别是云摇曳。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 030 -->
+  <article class="poem-card" id="p030">
+    <span class="poem-number">No.030</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 冷风至·冻成傻狗</span><span class="poem-date">2017.11.5</span></div>
+    <div class="poem-mood">🏔️🍂 ─── 青 山 未 雪 · 扑 叶 觉 冬 ─── 🍂🌬️</div>
+    <div class="poem-body">青山犹未雪，醉倒冷花柔。<br>几凛风扑叶，觉知已过秋。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 031 -->
+  <article class="poem-card" id="p031">
+    <span class="poem-number">No.031</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 桂殿秋·游镇江焦山寺踏长江水</span><span class="poem-date">2017.12.6</span></div>
+    <div class="poem-mood">🛕🌊 ─── 水 上 焦 寺 · 一 吸 百 里 ─── 🌊🛕</div>
+    <div class="poem-body">江子玉，水中楼。双叶吮江两纹纠。<br>鸳鸯踏叶游焦寺，一寺衔得百里眸。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+
+  <!-- ═══════════════════════════ 卷四 ═══════════════════════════ -->
+  <div class="volume-header">
+    <div class="volume-number">卷 四</div>
+    <div class="volume-title">别样精彩</div>
+    <div class="volume-subtitle">2 0 1 8 年</div>
+    <div class="volume-stars">✨ ✨ 🌟 🌟 ✨ ✨</div>
+  </div>
+
+  <!-- 032 -->
+  <article class="poem-card" id="p032">
+    <span class="poem-number">No.032</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 卜算子·雪</span><span class="poem-date">2018.1.2</span></div>
+    <div class="poem-mood">⚔️❄️ ─── 寒 剑 封 腰 · 白 血 同 雪 ─── ❄️⚔️</div>
+    <div class="poem-body">谁带北墟迷，又至江南解。寒剑封腰斩万城，尽洒白凝血。<br>可葬百花春，亦葬天穹裂。若葬人间两两情，白血同白雪。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 033 -->
+  <article class="poem-card" id="p033">
+    <span class="poem-number">No.033</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 雪字</span></div>
+    <div class="poem-mood">🕯️❄️ ─── 指 触 烛 雪 · 江 南 一 徊 ─── ❄️🕯️</div>
+    <div class="poem-body">指触烛下雪，牵得美字来。<br>关北常三顾，江南寡一徊。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 034 -->
+  <article class="poem-card" id="p034">
+    <span class="poem-number">No.034</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 雪毯</span></div>
+    <div class="poem-mood">🛏️❄️ ─── 帷 幔 合 拢 · 醒 来 毯 白 ─── ❄️🛏️</div>
+    <div class="poem-body">此中无尽雪，为我一人来。<br>觉前帷幔合，醒后毯自白。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 035 -->
+  <article class="poem-card" id="p035">
+    <span class="poem-number">No.035</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 雪孤</span><span class="poem-date">2018.2.9</span></div>
+    <div class="poem-mood">👣❄️ ─── 足 聚 城 雪 · 双 影 难 挨 ─── ❄️👣</div>
+    <div class="poem-body">城买千吨雪，家门各自筛。<br>单单足聚错，两两影难挨。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 036 -->
+  <article class="poem-card" id="p036">
+    <span class="poem-number">No.036</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 离人</span><span class="poem-date">2018.2.28</span></div>
+    <div class="poem-mood">🚂❄️ ─── 雪 杀 行 客 · 车 外 双 亲 ─── ❄️🚂</div>
+    <div class="poem-body">飞雪忙杀行客迹，只留车外父母人。<br>临行千语如千雪，片片落地又落心。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 037 -->
+  <article class="poem-card" id="p037">
+    <span class="poem-number">No.037</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 千花锁</span><span class="poem-date">2018.3.16</span></div>
+    <div class="poem-mood">🪵🌊 ─── 巧 解 花 锁 · 石 落 潭 心 ─── 🌊🪵</div>
+    <div class="poem-body">春风巧解千花锁，绿雨轻搽万木身。<br>百色争鸣天上哑，一石闲落水中心。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 038 -->
+  <article class="poem-card" id="p038">
+    <span class="poem-number">No.038</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 寄白居易与陈湘灵·其一</span></div>
+    <div class="poem-mood">🌾🌬️ ─── 白 园 长 寂 · 几 卷 风 乘 ─── 🌬️🌾</div>
+    <div class="poem-body couplet">白园无限寂寞时，几尘情语凭风乘。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 039 -->
+  <article class="poem-card" id="p039">
+    <span class="poem-number">No.039</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 寄白居易与陈湘灵·其二</span><span class="poem-date">2018.3.25</span></div>
+    <div class="poem-mood">🌸🍂 ─── 花 葬 不 地 · 心 囚 难 晴 ─── 🍂🌸</div>
+    <div class="poem-body couplet">花不葬地花何缔，心不囚情心难晴。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 040 -->
+  <article class="poem-card" id="p040">
+    <span class="poem-number">No.040</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 寄白居易与陈湘灵·其三</span></div>
+    <div class="poem-mood">🕊️🌦️ ─── 烟 寺 沐 雨 · 鸳 鸯 眼 前 ─── 🌦️🕊️</div>
+    <div class="poem-body">烟寺沐后雨，鸳鸯眼前人。<br>若为辗转侧，春风又一轮。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 041 -->
+  <article class="poem-card" id="p041">
+    <span class="poem-number">No.041</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 春去也</span><span class="poem-date">2018.4.7</span></div>
+    <div class="poem-mood">🏡🌇 ─── 离 雨 瓣 弃 · 斜 阳 归 家 ─── 🌇🏡</div>
+    <div class="poem-body">春离连雨瘦，瓣弃苦残花。<br>短梦斜阳里，刍荛走至家。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 042 -->
+  <article class="poem-card" id="p042">
+    <span class="poem-number">No.042</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 别了岁月·赠宋佳民</span><span class="poem-date">2018.5.1</span></div>
+    <div class="poem-mood">🍶🪦 ─── 云 葬 酒 客 · 长 梦 少 人 ─── 🪦🍶</div>
+    <div class="poem-body">酒里常出忘酒客，云中自有葬云坟。<br>笑颜再见朱红色，已是长梦少一人。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 043 -->
+  <article class="poem-card" id="p043">
+    <span class="poem-number">No.043</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 女子心心青</span><span class="poem-date">2018.5.7</span></div>
+    <div class="poem-mood">🌸💨 ─── 姹 紫 春 好 · 馥 郁 风 馞 ─── 💨🌸</div>
+    <div class="poem-body">姹紫春光好，轻歌喜事多。<br>繁花心悦美，馥郁暖风馞。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 044 -->
+  <article class="poem-card" id="p044">
+    <span class="poem-number">No.044</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 游平潭·赠结伴行友</span><span class="poem-date">2018.6.18</span></div>
+    <div class="poem-mood">🏝️🌊 ─── 海 皱 舟 行 · 浪 推 绿 苔 ─── 🌊🏝️</div>
+    <div class="poem-body">海皱云疾去，舟行岛自来。<br>尝得鲜海味，观景似蓬莱。<br>朵朵白花浪，层层绿藓苔。<br>何时兴意起，寻觅再登台。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 045 -->
+  <article class="poem-card" id="p045">
+    <span class="poem-number">No.045</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 心青言寺</span><span class="poem-date">2018.3</span></div>
+    <div class="poem-mood">🐉🔥 ─── 关 北 白 雪 · 龙 凤 赤 穹 ─── 🔥🪷</div>
+    <div class="poem-body">沧海水矣，巫山云也。梁祝双舞，鹊桥群喜。渔樵藕花，谁惊一滩鸥鹭。残月秦楼，穆公尽欢箫女。乌江水清，马嵬坡薄。烽火无火，沈园无人。此处均为前人恨，可留后人笑话情。红豆白酒，青梅黑首。可牵君之手，私以至情迷双眸。紫云浮翠，粉黛蓝湫。共乘一叶舟，辗转沙江山雪楼。月下柳影，丝雨搅潭。夜游长幽，不得青睐。千言万语，却道不来，唯有一诗……诗来。<br>关北二月长白雪，江南春风常满池。<br>龙凤起兮天穹赤，鸳鸯戏兮水江诗。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 046 -->
+  <article class="poem-card" id="p046">
+    <span class="poem-number">No.046</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 听笔声</span><span class="poem-date">2018.7.19</span></div>
+    <div class="poem-mood">🖌️📜 ─── 青 屏 绘 云 · 停 静 听 笔 ─── 📜🖌️</div>
+    <div class="poem-body">天空似水盈，纯色一青屏。<br>几笔白云绘，停行听笔声。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 047 -->
+  <article class="poem-card" id="p047">
+    <span class="poem-number">No.047</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 天上月不下人间</span><span class="poem-date">2018.8.9</span></div>
+    <div class="poem-mood">🛏️🌌 ─── 云 擦 夜 静 · 月 漫 床 前 ─── 🌌🛏️</div>
+    <div class="poem-body">风搽万绪云搽夜，月漫床前忆漫乡。<br>辗转不停离去路，独唯此月伴我长。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 048 -->
+  <article class="poem-card" id="p048">
+    <span class="poem-number">No.048</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 夜柳</span><span class="poem-date">2018.8.19</span></div>
+    <div class="poem-mood">🏮🍃 ─── 独 浸 夜 踱 · 静 听 柳 声 ─── 🍃🏮</div>
+    <div class="poem-body">独浸夜中踱寂寞，月藏星隐淡幽灯。<br>周遭不见缤纷色，静听嗦嗦细柳声。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 049 -->
+  <article class="poem-card" id="p049">
+    <span class="poem-number">No.049</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 念假来</span><span class="poem-date">2018.9.12</span></div>
+    <div class="poem-mood">🍁🏡 ─── 山 落 黄 叶 · 归 饮 秋 凉 ─── 🏡🍁</div>
+    <div class="poem-body">漫山黄叶纷飞落，非是江南绿叶长。<br>念念初秋闲数日，归家尽饮此中凉。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 050 -->
+  <article class="poem-card" id="p050">
+    <span class="poem-number">No.050</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 西江月·回乡途</span><span class="poem-date">2018.9.29</span></div>
+    <div class="poem-mood">🚂🌌 ─── 北 上 归 乡 · 空 对 繁 星 ─── 🌌🚂</div>
+    <div class="poem-body">独自归乡北上，路途多多绵长，早于朝赤后昏黄，空对繁星远想。<br>一路平添秋色，不时新覆衣裳，愈发寒意愈还乡，尽饮家中秋凉。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 051 -->
+  <article class="poem-card" id="p051">
+    <span class="poem-number">No.051</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 雾</span><span class="poem-date">2018.10.23</span></div>
+    <div class="poem-mood">🌁🚗 ─── 苍 山 拂 雾 · 车 没 仙 境 ─── 🚗🌁</div>
+    <div class="poem-body">苍山拂寒雾，更有去来风。<br>酷似仙白境，车行没此中。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 052 -->
+  <article class="poem-card" id="p052">
+    <span class="poem-number">No.052</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 立冬初雨</span><span class="poem-date">2018.11.7</span><span class="poem-badge">立冬</span></div>
+    <div class="poem-mood">🌧️🍂 ─── 泪 别 秋 冬 · 心 落 淋 漓 ─── 🍂🌧️</div>
+    <div class="poem-body">云泪别秋冬雨至，四分年景去三分。<br>此中顿感无穷苦，那是心中也雨淋。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 053 -->
+  <article class="poem-card" id="p053">
+    <span class="poem-number">No.053</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 长相思·2018年最后一诗</span><span class="poem-date">2018.12.14</span></div>
+    <div class="poem-mood">🍶⛈️ ─── 两 酒 入 喉 · 梦 里 休 忧 ─── ⛈️🍶</div>
+    <div class="poem-body">一酒喉，两酒喉，憨醉朦胧梦里齁，忧烦此中休。<br>雨聚湫，泪聚湫。醒后千难百苦囚，远山云雨稠。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+
+  <!-- ═══════════════════════════ 卷五 ═══════════════════════════ -->
+  <div class="volume-header">
+    <div class="volume-number">卷 五</div>
+    <div class="volume-title">四时行吟</div>
+    <div class="volume-subtitle">2 0 1 9 年</div>
+    <div class="volume-stars">✨ ✨ 🌟 🌟 ✨ ✨</div>
+  </div>
+
+  <!-- 054 -->
+  <article class="poem-card" id="p054">
+    <span class="poem-number">No.054</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 早静</span><span class="poem-date">2019.1.13</span></div>
+    <div class="poem-mood">🪟🌸 ─── 粉 云 搽 颊 · 薄 帘 镜 花 ─── 🌸🪟</div>
+    <div class="poem-body">天晨云粉似搽颊，半透薄帘染镜花。<br>会此时分独寂静，人谁不点自清杀。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 055 -->
+  <article class="poem-card" id="p055">
+    <span class="poem-number">No.055</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 四更</span><span class="poem-date">2019.1.23</span></div>
+    <div class="poem-mood">🏔️🌅 ─── 冷 月 悬 空 · 万 籁 待 晓 ─── 🌅🏔️</div>
+    <div class="poem-body">冷月悬空水月中，远山寥寂近山空。<br>阑珊灯火斑驳夜，万籁无声待晓东。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 056 -->
+  <article class="poem-card" id="p056">
+    <span class="poem-number">No.056</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 冬游西湖</span><span class="poem-date">2019.2.16</span><span class="poem-badge">平水韵·五歌</span></div>
+    <div class="poem-mood">🛶🌧️ ─── 兼 雨 逻 湖 · 蓬 枝 乱 荷 ─── 🌧️🛶</div>
+    <div class="poem-body">人言西子好，兼雨往湖逻。<br>落寞白茫江，蓬枝乱草荷。<br>凄凉如此景，万境亦蹉跎。<br>唯有遥朋至，桃花潭水歌。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 057 -->
+  <article class="poem-card" id="p057">
+    <span class="poem-number">No.057</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 无题</span><span class="poem-date">2019.3.9</span></div>
+    <div class="poem-mood">🔥🌆 ─── 落 日 荒 原 · 万 里 枯 川 ─── 🌆🔥</div>
+    <div class="poem-body">落日天渐暗，荒原野火单。<br>北春无翠碧，万里是枯川。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 058 -->
+  <article class="poem-card" id="p058">
+    <span class="poem-number">No.058</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 结伴游杭州感春·赠两友</span><span class="poem-date">2019.3.30</span></div>
+    <div class="poem-mood">🌸🌊 ─── 晚 春 樱 落 · 魂 伴 粉 飞 ─── 🌊🌸</div>
+    <div class="poem-body">晚春樱嫁水，一嗅一香没。<br>人影飘江立，思魂伴粉飞。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 059 -->
+  <article class="poem-card" id="p059">
+    <span class="poem-number">No.059</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 一路丽水行</span><span class="poem-date">2019.5.18</span></div>
+    <div class="poem-mood">⛰️💨 ─── 清 雾 徐 撤 · 碧 草 携 风 ─── 💨⛰️</div>
+    <div class="poem-body">缠岭徐徐清雾撤，夹山隐隐两相邀。<br>浮云映水踱行走，碧草携风任掣摇。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 060 -->
+  <article class="poem-card" id="p060">
+    <span class="poem-number">No.060</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 鹊桥仙·赠与天下有情人</span><span class="poem-date">2019.8.7</span><span class="poem-badge">七夕</span></div>
+    <div class="poem-mood">🌌🕊️ ─── 星 斑 桥 头 · 双 柳 羞 缠 ─── 🕊️🌌</div>
+    <div class="poem-body">星斑桥头，人间静望，噤等三千鹊至。<br>合梢双柳羞缠结，共婵娟，相厮情誓。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 061 -->
+  <article class="poem-card" id="p061">
+    <span class="poem-number">No.061</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 虞美人·三清月</span><span class="poem-date">2019.9.13</span><span class="poem-badge">中秋节</span></div>
+    <div class="poem-mood">⛰️🌙 ─── 山 擎 明 月 · 天 上 人 间 ─── 🌙⛰️</div>
+    <div class="poem-body">山擎明月寒芒览，远岭微微显。<br>石阶仰坐鬓织影，冷沁婵娟萧指谷音罄。<br>三更困意阑珊少，月已幽幽杳。<br>问君何处境通仙？此刻山中天上与人间。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 062 -->
+  <article class="poem-card" id="p062">
+    <span class="poem-number">No.062</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 无以赋诗题</span><span class="poem-date">2019.10.5</span></div>
+    <div class="poem-mood">🌾💨 ─── 天 澈 空 灵 · 野 草 悠 悠 ─── 💨🌾</div>
+    <div class="poem-body">天澈空灵净，枯黄万里秋。<br>借秋风密语，野草晃悠悠。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 063 -->
+  <article class="poem-card" id="p063">
+    <span class="poem-number">No.063</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 无题</span><span class="poem-date">2019.11.6</span></div>
+    <div class="poem-mood">✨🌌 ─── 独 数 星 辰 · 长 夜 懒 梳 ─── 🌌✨</div>
+    <div class="poem-body">我数星辰数，星辰亦此时。<br>秋风长夜漫，拂晓懒梳迟。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+
+  <!-- ═══════════════════════════ 卷六 ═══════════════════════════ -->
+  <div class="volume-header">
+    <div class="volume-number">卷 六</div>
+    <div class="volume-title">岁月寄怀</div>
+    <div class="volume-subtitle">2 0 2 0 — 2 0 2 2 年</div>
+    <div class="volume-stars">✨ ✨ 🌟 🌟 ✨ ✨</div>
+  </div>
+
+  <!-- 064 -->
+  <article class="poem-card" id="p064">
+    <span class="poem-number">No.064</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 无题</span><span class="poem-date">2020.1.22</span></div>
+    <div class="poem-mood">📜❄️ ─── 万 雪 镇 江 · 寄 语 先 贤 ─── ❄️📜</div>
+    <div class="poem-body">万雪镇江山，银图画笔寒。<br>古来多咏雪，此境寄先贤。<br>雪灭春前夜，风消暮后天。<br>人生多静逸，赏己两分闲。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 065 -->
+  <article class="poem-card" id="p065">
+    <span class="poem-number">No.065</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 喜春来·深宵</span><span class="poem-date">2020.5.14</span></div>
+    <div class="poem-mood">🐸🌾 ─── 深 宵 微 月 · 蒹 葭 夏 鸣 ─── 🌾🐸</div>
+    <div class="poem-body">深宵云聚微遮月，江心犹搽淡粉颊，清风撩似水琵琶。打蒹葭，一片夏鸣蛙。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 066 -->
+  <article class="poem-card" id="p066">
+    <span class="poem-number">No.066</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 雨夜偶笔</span><span class="poem-date">2020.7.26</span></div>
+    <div class="poem-mood">🌧️🌌 ─── 解 夏 骤 雨 · 残 梦 消 听 ─── 🌌🌧️</div>
+    <div class="poem-body">他山来雨淋漓声，夜降凉意解夏蒸。<br>莫醉南柯一梦里，半消残雨半消听。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 067 -->
+  <article class="poem-card" id="p067">
+    <span class="poem-number">No.067</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 秋</span><span class="poem-date">2020.9.6</span></div>
+    <div class="poem-mood">🍶📝 ─── 秋 凉 卷 梦 · 邀 客 遣 哀 ─── 📝🍶</div>
+    <div class="poem-body">秋风云雨平山角，画意秋凉卷梦来。<br>几杯酒茶邀几者，一面诗词遣一哀。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 068 -->
+  <article class="poem-card" id="p068">
+    <span class="poem-number">No.068</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 西江月·掬水月在手</span><span class="poem-date">2020.10.25</span></div>
+    <div class="poem-mood">🍂🪵 ─── 滕 阁 失 意 · 遍 山 睡 了 ─── 🪵🍂</div>
+    <div class="poem-body">子安滕阁失意，迦陵一词百凶。一生足以尽耕躬，余里恐难寻讨。<br>枯木一堆残叶，良辰拓印安能？求悲何必向夕凝，秋里遍山睡了。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 069 -->
+  <article class="poem-card" id="p069">
+    <span class="poem-number">No.069</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 开端·暮楼西</span><span class="poem-date">2020.11.11</span></div>
+    <div class="poem-mood">🧣🌆 ─── 暮 楼 西 立 · 身 单 影 寂 ─── 🌆🧣</div>
+    <div class="poem-body">惯踏秋残暮楼西，身单影寂一薄衣，忍得穷寒览遥夕。<br>非乃天琴思河鼓，且将春叶对枯篱。休言长情成望祈。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 070 -->
+  <article class="poem-card" id="p070">
+    <span class="poem-number">No.070</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 暮冬</span><span class="poem-date">2020.12.27</span></div>
+    <div class="poem-mood">🏞️🌫️ ─── 霁 挂 南 山 · 浮 霭 过 溪 ─── 🌫️🏞️</div>
+    <div class="poem-body">南山霁挂天难雾，浮霭安能过北溪。<br>不见银蛇山舞象，休言旷野暮凄凄。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 071 -->
+  <article class="poem-card" id="p071">
+    <span class="poem-number">No.071</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 青云</span><span class="poem-date">2021.3.1</span></div>
+    <div class="poem-mood">🌲🌙 ─── 深 林 妆 春 · 隙 见 青 云 ─── 🌙🌲</div>
+    <div class="poem-body">希冀入深林，春妆寂寞寻。<br>烛萤窥皓月，雾里隙青云。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 072 -->
+  <article class="poem-card" id="p072">
+    <span class="poem-number">No.072</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 无题</span><span class="poem-date">2021.6.2</span></div>
+    <div class="poem-mood">🌾🌧️ ─── 晨 烟 生 梦 · 暮 雨 降 禾 ─── 🌧️🌾</div>
+    <div class="poem-body">雨有万丝犹易解，云无一点不容遮。<br>晨烟点点生云梦，暮雨滴滴降青禾。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 073 -->
+  <article class="poem-card" id="p073">
+    <span class="poem-number">No.073</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 秋凉</span><span class="poem-date">2021.9.20</span></div>
+    <div class="poem-mood">⛵🌧️ ─── 一 叶 摇 落 · 寒 江 冷 舟 ─── 🌧️⛵</div>
+    <div class="poem-body">风摇一叶落，万里尽皆秋。<br>沃野寒江水，微微冷雨舟。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 074 -->
+  <article class="poem-card" id="p074">
+    <span class="poem-number">No.074</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 关于我去杭州却赶上下雪这件事</span><span class="poem-date">2022.2.17</span></div>
+    <div class="poem-mood">❄️🌊 ─── 钱 塘 风 雪 · 云 烟 覆 地 ─── 🌊❄️</div>
+    <div class="poem-body">行路杭州分外冷，钱塘风雪一江冬。<br>千山不墨他颜色，只将云烟覆地中。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 075 -->
+  <article class="poem-card" id="p075">
+    <span class="poem-number">No.075</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 无题</span><span class="poem-date">2022.5.7</span></div>
+    <div class="poem-mood">🍃🌙 ─── 义 下 清 风 · 万 籁 好 夜 ─── 🌙🍃</div>
+    <div class="poem-body">月下清风影，悉悉万籁声。<br>江南多好夜，恰少此一更。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 076 -->
+  <article class="poem-card" id="p076">
+    <span class="poem-number">No.076</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 定风波·赠新人</span></div>
+    <div class="poem-mood">☔🪷 ─── 断 桥 斜 伞 · 佳 偶 同 谐 ─── 🪷☔</div>
+    <div class="poem-body">桂馥兰馨并蒂莲，鹊桥相晤喜双牵，天上几多钗头凤。一梦，莫及人世降红鸾。<br>料峭断桥斜碧伞，雨浅，一簪情定两人缘。<br>岁里千秋多称意，恭喜，佳偶同谐庆余年。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 077 -->
+  <article class="poem-card" id="p077">
+    <span class="poem-number">No.077</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 夏夜</span><span class="poem-date">2022.7.5</span></div>
+    <div class="poem-mood">🌙🌌 ─── 青 蝉 残 月 · 云 丛 漫 桥 ─── 🌌🌙</div>
+    <div class="poem-body">青蝉残月道，余暑夜微消。<br>漏断空灵步，云丛烂漫桥。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 078 -->
+  <article class="poem-card" id="p078">
+    <span class="poem-number">No.078</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 无题</span><span class="poem-date">2022.10.1</span></div>
+    <div class="poem-mood">桥💨 ─── 一 步 栏 月 · 满 怀 萧 萧 ─── 💨桥</div>
+    <div class="poem-body">一步一栏月，一江自影桥。<br>忽来风有意，满怀亦萧萧。<br>明月总如是，寒风苦苦飘。<br>湫漻归路里，云掩半山宵。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+
+  <!-- ═══════════════════════════ 卷七 ═══════════════════════════ -->
+  <div class="volume-header">
+    <div class="volume-number">卷 七</div>
+    <div class="volume-title">行旅题咏与心曲</div>
+    <div class="volume-subtitle">2 0 2 3 — 2 0 2 6 年</div>
+    <div class="volume-stars">✨ ✨ 🌟 🌟 ✨ ✨</div>
+  </div>
+
+  <!-- 079 -->
+  <article class="poem-card" id="p079">
+    <span class="poem-number">No.079</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 黄鹤楼</span><span class="poem-date">2023.3.9</span></div>
+    <div class="poem-mood">🏯🌸 ─── 汉 水 鹤 去 · 金 云 飞 樱 ─── 🌸🏯</div>
+    <div class="poem-body">汉水悠悠随鹤去，金云袅袅透晖来。<br>江楼拓影谁拂皱，春送樱飞嫁我怀。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 080 -->
+  <article class="poem-card" id="p080">
+    <span class="poem-number">No.080</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 夕阳随笔</span><span class="poem-date">2023.5.3</span></div>
+    <div class="poem-mood">🌇🕊️ ─── 余 晖 红 霞 · 氤 氲 万 家 ─── 🕊️🌇</div>
+    <div class="poem-body">余晖煎苦味，袅袅是红霞。<br>仙鹤推云下，氤氲千万家。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 081 -->
+  <article class="poem-card" id="p081">
+    <span class="poem-number">No.081</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 雨</span><span class="poem-date">2023.7.22</span></div>
+    <div class="poem-mood">🪟💨 ─── 窗 棂 倦 雨 · 夜 半 萧 瑟 ─── 💨🪟</div>
+    <div class="poem-body">倦怠窗棂雨，悠然夜半风。<br>专删灯火尽，尚有萧瑟声。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 082 -->
+  <article class="poem-card" id="p082">
+    <span class="poem-number">No.082</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 瀑布</span><span class="poem-date">2023.8.12</span></div>
+    <div class="poem-mood">⚡🌊 ─── 飞 烟 壑 里 · 云 壁 悬 水 ─── 🌊⚡</div>
+    <div class="poem-body">震鼓林中心震撼，飞烟壑里意飞鸿。<br>举头云壁悬天水，俯首小潭复如同。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 083 -->
+  <article class="poem-card" id="p083">
+    <span class="poem-number">No.083</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 入冬</span><span class="poem-date">2023.11.13</span></div>
+    <div class="poem-mood">🧣🌬️ ─── 江 南 入 冬 · 冉 覆 冬 衣 ─── 🌬️🧣</div>
+    <div class="poem-body">万里江南境，寒风苦夜凄。<br>云窥星月冷，冉冉覆冬衣。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 084 -->
+  <article class="poem-card" id="p084">
+    <span class="poem-number">No.084</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 乍寒</span><span class="poem-date">2023.12.15</span></div>
+    <div class="poem-mood">🏡🍶 ─── 乍 暖 还 寒 · 出 游 复 家 ─── 🍶🏡</div>
+    <div class="poem-body">乍暖还寒无定法，一樽冷雨两盘花。<br>人生慢慢惟居舍，尽是出游复故家。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 085 -->
+  <article class="poem-card" id="p085">
+    <span class="poem-number">No.085</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 年</span><span class="poem-date">2024.2.15</span></div>
+    <div class="poem-mood">🧨🌆 ─── 冰 妆 玉 素 · 爆 竹 夕 霞 ─── 🌆🧨</div>
+    <div class="poem-body">天地茫茫相对阔，冰妆玉素哪铺陈。<br>爆竹碎落夕霞韵，声过村乡不肯存。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 086 -->
+  <article class="poem-card" id="p086">
+    <span class="poem-number">No.086</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 厦门</span><span class="poem-date">2024.3.25</span></div>
+    <div class="poem-mood">🌊⛵ ─── 晨 海 绕 雾 · 同 载 心 飞 ─── ⛵🌊</div>
+    <div class="poem-body">晨海绕轻雾，涛声入细微。<br>曙光穿碧色，不辨海天辉。<br>银贝推沙海，风吹逐浪归。<br>轻舟遥寂远，同载我心飞。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 087 -->
+  <article class="poem-card" id="p087">
+    <span class="poem-number">No.087</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 庐山</span><span class="poem-date">2024.7.14</span></div>
+    <div class="poem-mood">⛰️⚡ ─── 匡 庐 瀑 布 · 剑 指 清 秋 ─── ⚡⛰️</div>
+    <div class="poem-body">南比鄱阳北近江，内存诗意外容妆。<br>掌云横分山平断，剑瀑如雷掣刺戕。<br>酷暑不刁庐上客，清秋常伴此中郎。<br>古来才子千章赋，一较今朝论短长。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 088 -->
+  <article class="poem-card" id="p088">
+    <span class="poem-number">No.088</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 秋韵</span><span class="poem-date">2024.10.18</span></div>
+    <div class="poem-mood">🌾🌧️ ─── 金 侵 翠 绿 · 凉 窗 幽 思 ─── 🌧️🌾</div>
+    <div class="poem-body">金黄侵翠绿，秋雨锁天寒。<br>叶落随风转，微微漾水澜。<br>雁归云影远，蛩泣夜声残。<br>独倚凉窗处，幽思秋韵缠。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 089 -->
+  <article class="poem-card" id="p089">
+    <span class="poem-number">No.089</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 霜江景韵</span><span class="poem-date">2024.12.22</span></div>
+    <div class="poem-mood">🌙 桥 ─── 窗 幔 霜 花 · 来 岁 赏 人 ─── 桥 🌙</div>
+    <div class="poem-body">星飞窗幔霜花映，月过江堤柳影存。<br>谁画今宵千景卷，待呈来岁赏观人。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 090 -->
+  <article class="poem-card" id="p090">
+    <span class="poem-number">No.090</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 霜雪一年</span><span class="poem-date">2025.2.5</span></div>
+    <div class="poem-mood">🏔️❄️ ─── 琼 枝 挂 雪 · 思 绕 山 峦 ─── ❄️🏔️</div>
+    <div class="poem-body">银泪落阑干，琼枝挂雪繁。<br>墟烟凝不散，雪起旧风掀。<br>孤鹤唳空远，千江嫩水寒。<br>蓬瀛应有路，思念绕山峦。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 091 -->
+  <article class="poem-card" id="p091">
+    <span class="poem-number">No.091</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 初</span><span class="poem-date">2025.3.17</span></div>
+    <div class="poem-mood">🚶🌙 ─── 光 微 履 轻 · 桥 收 冷 月 ─── 🌙🚶</div>
+    <div class="poem-body">光微步履轻，柳静早莺笙。<br>袖拢寒风涩，桥收冷月明。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 092 -->
+  <article class="poem-card" id="p092">
+    <span class="poem-number">No.092</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 夜读诗鬼李贺提笔</span><span class="poem-date">2025.5.5</span></div>
+    <div class="poem-mood">📖⏳ ─── 锈 月 提 笔 · 冷 雨 穿 缝 ─── ⏳📖</div>
+    <div class="poem-body">一尾沧桑钓蜃楼，青阶锈月涨忧愁。<br>清风半盏不消剪，冷雨穿缝人寿。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 093 -->
+  <article class="poem-card" id="p093">
+    <span class="poem-number">No.093</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 山有不测风云</span><span class="poem-date">2025.8.24</span></div>
+    <div class="poem-mood">⛈️⚡ ─── 天 池 作 流 · 崩 雷 骤 雨 ─── ⚡⛈️</div>
+    <div class="poem-body">天池潋滟作云流，翠岫萧疏遇客羞。<br>忽尔松风幽涧起，崩雷骤雨去来游。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 094 -->
+  <article class="poem-card" id="p094">
+    <span class="poem-number">No.094</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 天柱山</span><span class="poem-date">2025.11.1</span></div>
+    <div class="poem-mood">⛰️🌅 ─── 云 金 推 日 · 胭 脂 天 柱 ─── 🌅⛰️</div>
+    <div class="poem-body">夜怯云金浪，晨推日彤光。<br>雾侵天柱脊，山画脂胭妆。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 095 -->
+  <article class="poem-card" id="p095">
+    <span class="poem-number">No.095</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 齐云山</span><span class="poem-date">2025.12.21</span></div>
+    <div class="poem-mood">🛕🌫️ ─── 云 摩 崖 刻 · 苔 痕 青 史 ─── 🌫️🛕</div>
+    <div class="poem-body">云摩崖刻上，雾隐道山空。<br>千古兴亡事，苔痕青史中。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 096 -->
+  <article class="poem-card" id="p096">
+    <span class="poem-number">No.096</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 嵩山</span><span class="poem-date">2026.2.8</span></div>
+    <div class="poem-mood">🏔️🌲 ─── 买 雪 嵩 山 · 松 雪 寒 巅 ─── 🌲🏔️</div>
+    <div class="poem-body">买雪向嵩山，金乌送峻岚。<br>风光何处问，松雪话寒巅。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 097 -->
+  <article class="poem-card" id="p097">
+    <span class="poem-number">No.097</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 相逢</span><span class="poem-date">2026.3.9</span></div>
+    <div class="poem-mood">🕊️💨 ─── 檐 雪 融 春 · 候 燕 北 归 ─── 💨🕊️</div>
+    <div class="poem-body">一滴檐上雪，两万里春风。<br>候燕北归路，焉知能相逢。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 098 -->
+  <article class="poem-card" id="p098">
+    <span class="poem-number">No.098</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 无题</span><span class="poem-date">2026.3.19</span></div>
+    <div class="poem-mood">🔄🌸 ─── 四 时 流 转 · 冬 寂 春 回 ─── 🌸🔄</div>
+    <div class="poem-body">春怅夏风起，夏终秋月归。<br>秋深冬意降，冬寂待春回。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 099 -->
+  <article class="poem-card" id="p099">
+    <span class="poem-number">No.099</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 一</span><span class="poem-date">2026.5.16</span></div>
+    <div class="poem-mood">👥⛰️ ─── 良 人 相 逢 · 朝 夕 相 依 ─── ⛰️👥</div>
+    <div class="poem-body">幸得良人遇，相逢不负期。<br>山河同赴往，朝夕两相依。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+  <!-- 100 -->
+  <article class="poem-card" id="p100">
+    <span class="poem-number">No.100</span>
+    <div class="poem-title-line"><span class="poem-title">❖ 相见欢·二</span><span class="poem-date">2026.5.23</span></div>
+    <div class="poem-mood">⛵🌙 ─── 月 梢 风 晚 · 星 舟 满 梦 ─── 🌙⛵</div>
+    <div class="poem-body">云轻风晚山收，月梢头。<br>误入相思清梦满星舟。<br>眉似月，眸映雪，鬓云柔。<br>应是瑶台仙子下瀛洲。</div>
+    <div class="poem-divider">―――――――――――――――</div>
+  </article>
+
+
+  <!-- ============ 跋 ============ -->
+  <section class="afterword" id="afterword">
+    <h2>跋</h2>
+    <p>弹指之间，十二年光阴匆匆而逝。自懵懂少年至而立之年，由关北辗转至江南，亦从彼时之随心落笔，进境至循律而歌。忆及二零二三年时，曾随口慨叹"加起来当有百篇左右了吧"，未料今日真切满百，竟成全了一场跨越三载的圆满收官。</p>
+    <p>忆往昔，克东雪落桃李园的清晨、金陵古城之呜咽、钱塘江畔之风雪、三清山顶之明月，乃至匡庐瀑布、齐云苔痕、嵩山松雪……凡所行之路、所阅之山河、所历之离别与枯候，终悉数化作笔底波澜、字句铿锵。</p>
+    <p>岁在丙午（2026年），录诗五首。从嵩山寒巅之苍茫，至檐雪融春之温柔；自四季更迭之寻常，终归结于"山河同赴往，朝夕两相依"之笃定。百首诗词，定格百处瞬间，袒露百番心境，实乃十二载尘世行脚最珍贵之注脚。</p>
+    <p>拙笔不求传世，唯期俯仰心安。愿此中文字，能在某个不经意之黄昏，扣动同样怀忧亦怀远之君。</p>
+    <div class="signature">刍荛子<br>2026年5月23日 于杭州</div>
+  </section>
+
+</div><!-- .container -->
+
+<footer class="site-footer">
+  ✨ 朔雁集 · 刍荛子 · 2014—2026 · 一百首 ✨
+  <br><small style="opacity:0.5">山河同赴往，朝夕两相依</small>
+</footer>
+
+<script>
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.poem-card, .volume-header, .preface, .afterword').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+
+  // Cover parallax
+  window.addEventListener('scroll', () => {
+    const cover = document.getElementById('cover');
+    if (cover) {
+      const scrolled = window.pageYOffset;
+      cover.style.backgroundPositionY = (scrolled * 0.3) + 'px';
+    }
+  });
+</script>
+
+</body>
+</html>
